@@ -277,30 +277,31 @@ def get_invoice_full(inv_id):
     if not b:
         return err("Booking not found", 404)
     payment = next((p for p in system.payments.values() if p.booking_id == b.booking_id), None)
-    c = b.customer
-    v = b.vehicle
+    b_d = b.to_dict()
+    v_d = b.vehicle.to_dict()
+    c_d = b.customer.to_dict()
     return ok({
         "invoice_id":   inv_d["invoice_id"],
         "booking_id":   inv_d["booking_id"],
         "invoice_date": datetime.now().strftime("%Y-%m-%d"),
         "customer": {
-            "name":    c.name,
-            "mobile":  c.mobile_number,
-            "address": c.address,
-            "license": c.driving_license_number,
+            "name":    c_d.get("name", ""),
+            "mobile":  c_d.get("mobile_number", ""),
+            "address": c_d.get("address", ""),
+            "license": c_d.get("driving_license_number", ""),
         },
         "vehicle": {
-            "brand":     v.brand,
-            "model":     v.model,
-            "number":    v.vehicle_number,
-            "type":      v.type,
-            "fuel_type": getattr(v, "fuel_type", "N/A"),
+            "brand":     v_d.get("brand", ""),
+            "model":     v_d.get("model", ""),
+            "number":    v_d.get("vehicle_number", ""),
+            "type":      v_d.get("type", ""),
+            "fuel_type": v_d.get("fuel_type", "N/A"),
         },
         "trip": {
-            "pickup_location":  b.pickup_location,
-            "dropoff_location": b.dropoff_location,
-            "booking_date":     b.booking_date,
-            "return_date":      b.return_date,
+            "pickup_location":  b_d.get("pickup_location", ""),
+            "dropoff_location": b_d.get("dropoff_location", ""),
+            "booking_date":     b_d.get("booking_date", ""),
+            "return_date":      b_d.get("return_date", ""),
             "rental_days":      b.rental_days(),
         },
         "charges": {
