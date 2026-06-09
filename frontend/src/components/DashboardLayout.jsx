@@ -18,10 +18,15 @@ const NAV = [
   { to: '/app/reports',      icon: BarChart2,       label: 'Reports'     },
 ]
 
-export default function DashboardLayout() {
+export default function DashboardLayout({ onLogout }) {
   const navigate = useNavigate()
   const [collapsed, setCollapsed] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
+
+  const handleLogout = () => {
+    if (onLogout) onLogout()
+    navigate('/signin')
+  }
 
   const Sidebar = ({ mobile = false }) => (
     <aside className={`
@@ -67,7 +72,7 @@ export default function DashboardLayout() {
           {(!collapsed || mobile) && <span className="text-sm">Settings</span>}
         </NavLink>
         <button
-          onClick={() => navigate('/signin')}
+          onClick={handleLogout}
           className={`nav-item w-full ${collapsed && !mobile ? 'justify-center px-0' : ''}`}
           title={collapsed && !mobile ? 'Log out' : undefined}
         >

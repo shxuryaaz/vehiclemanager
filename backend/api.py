@@ -14,11 +14,18 @@ from utils.exceptions import (
 
 app = Flask(__name__)
 
-# Allow the Vercel frontend URL via env var (comma-separated list).
-# Defaults to * for local dev.
-_origins = os.environ.get("ALLOWED_ORIGINS", "*")
-CORS(app, origins=_origins.split(",") if _origins != "*" else "*",
-     supports_credentials=True)
+# CORS — strip trailing slashes from any provided origins.
+# supports_credentials must be False when using wildcard origin.
+_raw = os.environ.get("ALLOWED_ORIGINS", "*")
+if _raw.strip() == "*":
+    CORS(app)
+else:
+    _origins = [o.strip().rstrip("/") for o in _raw.split(",") if o.strip()]
+    CORS(app, origins=_origins)
+
+# Simple credentials — override via env vars on Render
+ADMIN_USER = os.environ.get("ADMIN_USERNAME", "admin")
+ADMIN_PASS = os.environ.get("ADMIN_PASSWORD", "admin123")
 
 # Load system data on startup
 system = VehicleRentalManagementSystem()
@@ -35,6 +42,17 @@ def err(msg, code=400):
 
 def _autosave():
     system.save_data()
+
+
+# ------------------------------------------------------------------ #
+#  AUTH                                                                #
+# ------------------------------------------------------------------ #
+@app.route("/api/auth/login", methods=["POST"])
+def login():
+    body = request.json or {}
+    if body.get("username") == ADMIN_USER and body.get("password") == ADMIN_PASS:
+        return ok({"username": ADMIN_USER}, "Login successful")
+    return err("Invalid username or password", 401)
 
 
 # ------------------------------------------------------------------ #

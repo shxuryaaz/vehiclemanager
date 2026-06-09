@@ -1,5 +1,7 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { useState } from 'react'
+
+const isAuthed = () => localStorage.getItem('vrm_authed') === 'true'
 import Landing from './pages/Landing'
 import SignIn from './pages/SignIn'
 import SignUp from './pages/SignUp'
@@ -16,17 +18,27 @@ import Reports from './pages/Reports'
 import Settings from './pages/Settings'
 
 export default function App() {
-  const [authed, setAuthed] = useState(false)
+  const [authed, setAuthed] = useState(isAuthed)
+
+  const handleAuth = () => {
+    localStorage.setItem('vrm_authed', 'true')
+    setAuthed(true)
+  }
+
+  const handleLogout = () => {
+    localStorage.removeItem('vrm_authed')
+    setAuthed(false)
+  }
 
   return (
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Landing />} />
-        <Route path="/signin" element={<SignIn onAuth={() => setAuthed(true)} />} />
-        <Route path="/signup" element={<SignUp onAuth={() => setAuthed(true)} />} />
+        <Route path="/signin" element={<SignIn onAuth={handleAuth} />} />
+        <Route path="/signup" element={<SignUp onAuth={handleAuth} />} />
         <Route
           path="/app"
-          element={authed ? <DashboardLayout /> : <Navigate to="/signin" replace />}
+          element={authed ? <DashboardLayout onLogout={handleLogout} /> : <Navigate to="/signin" replace />}
         >
           <Route index element={<Navigate to="dashboard" replace />} />
           <Route path="dashboard" element={<Dashboard />} />

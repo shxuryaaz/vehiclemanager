@@ -1,20 +1,28 @@
 import { useState } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import { Eye, EyeOff, Car } from 'lucide-react'
+import { login } from '../api'
 
 export default function SignIn({ onAuth }) {
   const navigate = useNavigate()
   const [show, setShow] = useState(false)
-  const [form, setForm] = useState({ email: '', password: '' })
+  const [form, setForm] = useState({ username: '', password: '' })
   const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
     setLoading(true)
-    setTimeout(() => {
+    setError('')
+    try {
+      await login(form.username, form.password)
       onAuth()
       navigate('/app/dashboard')
-    }, 900)
+    } catch (err) {
+      setError('Invalid username or password')
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
@@ -93,15 +101,21 @@ export default function SignIn({ onAuth }) {
             <div className="flex-1 h-px bg-border" />
           </div>
 
+          {error && (
+            <div className="bg-red-500/10 border border-red-500/30 text-red-400 text-sm rounded-xl px-4 py-3 mb-4">
+              {error}
+            </div>
+          )}
+
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-text-secondary text-sm font-medium mb-1.5">Email</label>
+              <label className="block text-text-secondary text-sm font-medium mb-1.5">Username</label>
               <input
-                type="email"
+                type="text"
                 className="input-dark"
-                placeholder="you@example.com"
-                value={form.email}
-                onChange={e => setForm(p => ({ ...p, email: e.target.value }))}
+                placeholder="admin"
+                value={form.username}
+                onChange={e => setForm(p => ({ ...p, username: e.target.value }))}
                 required
               />
             </div>

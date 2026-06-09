@@ -20,6 +20,9 @@ const post = (path, body)  => request("POST",   path, body)
 const put  = (path, body)  => request("PUT",    path, body)
 const del  = (path)        => request("DELETE", path)
 
+// Auth
+export const login = (username, password) => post("/auth/login", { username, password })
+
 // Dashboard
 export const getDashboard = () => get("/dashboard")
 
