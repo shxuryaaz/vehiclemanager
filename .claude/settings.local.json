@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(New-Item -ItemType Directory -Force -Path \"c:\\\\Users\\\\Student\\\\Desktop\\\\vehiclemanager\\\\backend\\\\models\")",
+      "PowerShell(New-Item -ItemType Directory -Force -Path \"c:\\\\Users\\\\Student\\\\Desktop\\\\vehiclemanager\\\\backend\\\\utils\")",
+      "PowerShell(New-Item -ItemType Directory -Force -Path \"c:\\\\Users\\\\Student\\\\Desktop\\\\vehiclemanager\\\\backend\\\\data\")",
+      "PowerShell(New-Item -ItemType Directory -Force -Path \"c:\\\\Users\\\\Student\\\\Desktop\\\\vehiclemanager\\\\backend\\\\reports\")",
+      "PowerShell(New-Item -ItemType File -Force -Path \"c:\\\\Users\\\\Student\\\\Desktop\\\\vehiclemanager\\\\backend\\\\models\\\\__init__.py\")",
+      "PowerShell(New-Item -ItemType File -Force -Path \"c:\\\\Users\\\\Student\\\\Desktop\\\\vehiclemanager\\\\backend\\\\utils\\\\__init__.py\")",
+      "PowerShell(New-Item -ItemType File -Force -Path \"c:\\\\Users\\\\Student\\\\Desktop\\\\vehiclemanager\\\\backend\\\\__init__.py\")"
+    ]
+  }
+}

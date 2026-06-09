@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #0d0d14;
+    color: #f1f1f5;
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #13131f;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #3a3a55;
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #7c3aed;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-bg-card border border-border rounded-2xl;
+  }
+
+  .btn-primary {
+    @apply bg-accent-purple hover:bg-accent-purpleLight text-white font-semibold
+           px-5 py-2.5 rounded-xl transition-all duration-200 active:scale-95;
+  }
+
+  .btn-ghost {
+    @apply text-text-secondary hover:text-text-primary hover:bg-bg-hover
+           px-4 py-2 rounded-xl transition-all duration-200;
+  }
+
+  .input-dark {
+    @apply bg-bg-secondary border border-border text-text-primary placeholder-text-muted
+           rounded-xl px-4 py-3 w-full outline-none
+           focus:border-accent-purple focus:ring-1 focus:ring-accent-purple
+           transition-all duration-200;
+  }
+
+  .stat-card {
+    @apply card p-5 flex flex-col gap-3;
+  }
+
+  .badge {
+    @apply text-xs font-semibold px-2.5 py-0.5 rounded-full;
+  }
+
+  .nav-item {
+    @apply flex items-center gap-3 px-4 py-2.5 rounded-xl text-text-secondary
+           hover:text-text-primary hover:bg-bg-hover transition-all duration-200 cursor-pointer;
+  }
+
+  .nav-item.active {
+    @apply bg-accent-purpleDim text-accent-purple font-medium;
+  }
+}
+
+/* Circular gauge stroke-dasharray animation */
+@keyframes gauge-fill {
+  from { stroke-dashoffset: var(--dash-total); }
+  to   { stroke-dashoffset: var(--dash-offset); }
+}
+
+.gauge-circle {
+  animation: gauge-fill 1.2s ease forwards;
+}

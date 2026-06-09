@@ -1,0 +1,76 @@
+[
+  {
+    "vehicle_id": "V001",
+    "vehicle_number": "MH01AB1234",
+    "brand": "Maruti",
+    "model": "Swift",
+    "rent_per_day": 1200,
+    "status": "Available",
+    "type": "Car",
+    "fuel_type": "Petrol",
+    "seating_capacity": 5
+  },
+  {
+    "vehicle_id": "V002",
+    "vehicle_number": "MH02CD5678",
+    "brand": "Honda",
+    "model": "City",
+    "rent_per_day": 1800,
+    "status": "Rented",
+    "type": "Car",
+    "fuel_type": "Petrol",
+    "seating_capacity": 5
+  },
+  {
+    "vehicle_id": "V003",
+    "vehicle_number": "KA05EF9012",
+    "brand": "Toyota",
+    "model": "Fortuner",
+    "rent_per_day": 3500,
+    "status": "Available",
+    "type": "Car",
+    "fuel_type": "Diesel",
+    "seating_capacity": 7
+  },
+  {
+    "vehicle_id": "V004",
+    "vehicle_number": "DL01GH3456",
+    "brand": "Bajaj",
+    "model": "Pulsar 150",
+    "rent_per_day": 600,
+    "status": "Available",
+    "type": "Bike",
+    "engine_capacity": 150
+  },
+  {
+    "vehicle_id": "V005",
+    "vehicle_number": "MH04IJ7890",
+    "brand": "Royal Enfield",
+    "model": "Classic 350",
+    "rent_per_day": 900,
+    "status": "Rented",
+    "type": "Bike",
+    "engine_capacity": 350
+  },
+  {
+    "vehicle_id": "V006",
+    "vehicle_number": "MH12KL1122",
+    "brand": "Volvo",
+    "model": "B9R",
+    "rent_per_day": 8000,
+    "status": "Available",
+    "type": "Bus",
+    "passenger_capacity": 45
+  },
+  {
+    "vehicle_id": "V007",
+    "vehicle_number": "TN09MN3344",
+    "brand": "Tata",
+    "model": "Nexon",
+    "rent_per_day": 2200,
+    "status": "Maintenance",
+    "type": "Car",
+    "fuel_type": "Electric",
+    "seating_capacity": 5
+  }
+]

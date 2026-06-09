@@ -1,0 +1,38 @@
+[
+  {
+    "person_id": "P001",
+    "name": "Arjun Sharma",
+    "mobile_number": "9876543210",
+    "address": "Andheri West, Mumbai",
+    "customer_id": "C001",
+    "driving_license_number": "MH01-20190012345",
+    "rental_history": ["B001", "B003"]
+  },
+  {
+    "person_id": "P002",
+    "name": "Priya Nair",
+    "mobile_number": "9823456701",
+    "address": "Koramangala, Bengaluru",
+    "customer_id": "C002",
+    "driving_license_number": "KA05-20210067890",
+    "rental_history": ["B002"]
+  },
+  {
+    "person_id": "P003",
+    "name": "Rahul Gupta",
+    "mobile_number": "9765432108",
+    "address": "Connaught Place, Delhi",
+    "customer_id": "C003",
+    "driving_license_number": "DL01-20180034567",
+    "rental_history": ["B004", "B005"]
+  },
+  {
+    "person_id": "P004",
+    "name": "Sneha Iyer",
+    "mobile_number": "9654321987",
+    "address": "T Nagar, Chennai",
+    "customer_id": "C004",
+    "driving_license_number": "TN09-20220056789",
+    "rental_history": []
+  }
+]

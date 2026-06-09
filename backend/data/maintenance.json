@@ -1,0 +1,24 @@
+[
+  {
+    "maintenance_id": "M101",
+    "vehicle_id": "V007",
+    "service_date": "2026-06-09",
+    "service_type": "Repair",
+    "service_cost": 12000,
+    "notes": "Battery replacement and software update",
+    "insurance_expiry": "2027-03-15",
+    "fitness_expiry": "2027-06-30",
+    "status": "Scheduled"
+  },
+  {
+    "maintenance_id": "M102",
+    "vehicle_id": "V001",
+    "service_date": "2026-05-28",
+    "service_type": "Routine",
+    "service_cost": 2500,
+    "notes": "Oil change and filter replacement",
+    "insurance_expiry": "",
+    "fitness_expiry": "",
+    "status": "Completed"
+  }
+]

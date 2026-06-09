@@ -1,0 +1,26 @@
+{
+  "PAY1001": {
+    "payment_id": "PAY1001",
+    "booking_id": "B001",
+    "amount": 7080.0,
+    "payment_mode": "UPI",
+    "payment_date": "2026-05-20",
+    "status": "Completed"
+  },
+  "PAY1002": {
+    "payment_id": "PAY1002",
+    "booking_id": "B003",
+    "amount": 20650.0,
+    "payment_mode": "Card",
+    "payment_date": "2026-06-05",
+    "status": "Completed"
+  },
+  "PAY1003": {
+    "payment_id": "PAY1003",
+    "booking_id": "B004",
+    "amount": 2124.0,
+    "payment_mode": "Cash",
+    "payment_date": "2026-06-08",
+    "status": "Completed"
+  }
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "invoice_id": "INV1001",
+    "booking_id": "B001",
+    "rental_amount": 6000.0,
+    "gst_amount": 1080.0,
+    "security_deposit": 2000.0,
+    "damage_charge": 0.0,
+    "late_penalty": 0.0,
+    "total_amount": 7080.0
+  },
+  {
+    "invoice_id": "INV1002",
+    "booking_id": "B003",
+    "rental_amount": 17500.0,
+    "gst_amount": 3150.0,
+    "security_deposit": 2000.0,
+    "damage_charge": 0.0,
+    "late_penalty": 0.0,
+    "total_amount": 20650.0
+  }
+]

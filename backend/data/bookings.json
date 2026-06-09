@@ -1,0 +1,42 @@
+[
+  {
+    "booking_id": "B001",
+    "customer_id": "C001",
+    "vehicle_id": "V001",
+    "booking_date": "2026-05-20",
+    "return_date": "2026-05-25",
+    "booking_status": "Returned"
+  },
+  {
+    "booking_id": "B002",
+    "customer_id": "C002",
+    "vehicle_id": "V002",
+    "booking_date": "2026-06-01",
+    "return_date": "2026-06-15",
+    "booking_status": "Confirmed"
+  },
+  {
+    "booking_id": "B003",
+    "customer_id": "C001",
+    "vehicle_id": "V003",
+    "booking_date": "2026-06-05",
+    "return_date": "2026-06-10",
+    "booking_status": "Returned"
+  },
+  {
+    "booking_id": "B004",
+    "customer_id": "C003",
+    "vehicle_id": "V004",
+    "booking_date": "2026-06-08",
+    "return_date": "2026-06-11",
+    "booking_status": "Returned"
+  },
+  {
+    "booking_id": "B005",
+    "customer_id": "C003",
+    "vehicle_id": "V005",
+    "booking_date": "2026-06-09",
+    "return_date": "2026-06-12",
+    "booking_status": "Confirmed"
+  }
+]
