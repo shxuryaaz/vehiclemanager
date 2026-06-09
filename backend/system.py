@@ -139,7 +139,8 @@ class VehicleRentalManagementSystem:
     #  3. BOOKING MANAGEMENT                                               #
     # ------------------------------------------------------------------ #
     @log_booking
-    def create_booking(self, customer_id, vehicle_id, booking_date, return_date):
+    def create_booking(self, customer_id, vehicle_id, booking_date, return_date,
+                       pickup_location="", dropoff_location=""):
         customer = self.search_customer(customer_id)
         vehicle = self.search_vehicle(vehicle_id)
         if vehicle.status != "Available":
@@ -150,7 +151,8 @@ class VehicleRentalManagementSystem:
         if (d2 - d1).days < 1:
             raise InvalidRentalPeriodError("Return date must be after booking date.")
         bid = _next_id("B", self.bookings, "booking_id")
-        booking = Booking(bid, customer, vehicle, booking_date, return_date)
+        booking = Booking(bid, customer, vehicle, booking_date, return_date,
+                          pickup_location=pickup_location, dropoff_location=dropoff_location)
         booking.create_booking()
         self.bookings.append(booking)
         return booking
@@ -374,7 +376,8 @@ class VehicleRentalManagementSystem:
                 v = self._search_vehicle_recursive(self.vehicles, d["vehicle_id"])
                 if c and v:
                     b = Booking(d["booking_id"], c, v,
-                                d["booking_date"], d["return_date"], d["booking_status"])
+                                d["booking_date"], d["return_date"], d["booking_status"],
+                                d.get("pickup_location", ""), d.get("dropoff_location", ""))
                     Booking._total_bookings -= 1  # constructor incremented it
                     self.bookings.append(b)
             try:

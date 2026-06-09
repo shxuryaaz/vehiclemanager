@@ -5,13 +5,16 @@ class Booking:
     _total_bookings = 0
 
     def __init__(self, booking_id: str, customer, vehicle,
-                 booking_date: str, return_date: str, booking_status: str = "Confirmed"):
+                 booking_date: str, return_date: str, booking_status: str = "Confirmed",
+                 pickup_location: str = "", dropoff_location: str = ""):
         self.__booking_id = booking_id
         self.__customer = customer
         self.__vehicle = vehicle
         self.__booking_date = booking_date
         self.__return_date = return_date
         self.__booking_status = booking_status
+        self.__pickup_location = pickup_location
+        self.__dropoff_location = dropoff_location
         Booking._total_bookings += 1
 
     # --- properties ---
@@ -50,6 +53,14 @@ class Booking:
     @property
     def vehicle_id(self):
         return self.__vehicle.vehicle_id
+
+    @property
+    def pickup_location(self):
+        return self.__pickup_location
+
+    @property
+    def dropoff_location(self):
+        return self.__dropoff_location
 
     def rental_days(self) -> int:
         fmt = "%Y-%m-%d"
@@ -106,4 +117,6 @@ class Booking:
             "booking_date": self.__booking_date,
             "return_date": self.__return_date,
             "booking_status": self.__booking_status,
+            "pickup_location": self.__pickup_location,
+            "dropoff_location": self.__dropoff_location,
         }

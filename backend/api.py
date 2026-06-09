@@ -192,7 +192,9 @@ def create_booking():
     try:
         b = system.create_booking(
             body["customer_id"], body["vehicle_id"],
-            body["booking_date"], body["return_date"]
+            body["booking_date"], body["return_date"],
+            pickup_location=body.get("pickup_location", ""),
+            dropoff_location=body.get("dropoff_location", ""),
         )
         _autosave()
         return ok(b.to_dict(), "Booking created"), 201
@@ -263,6 +265,58 @@ def refund_payment(pid):
 @app.route("/api/invoices", methods=["GET"])
 def list_invoices():
     return ok([inv.to_dict() for inv in system.invoices])
+
+
+@app.route("/api/invoices/<inv_id>/full", methods=["GET"])
+def get_invoice_full(inv_id):
+    inv = next((i for i in system.invoices if i.invoice_id == inv_id), None)
+    if not inv:
+        return err("Invoice not found", 404)
+    inv_d = inv.to_dict()
+    b = next((x for x in system.bookings if x.booking_id == inv_d["booking_id"]), None)
+    if not b:
+        return err("Booking not found", 404)
+    payment = next((p for p in system.payments.values() if p.booking_id == b.booking_id), None)
+    c = b.customer
+    v = b.vehicle
+    return ok({
+        "invoice_id":   inv_d["invoice_id"],
+        "booking_id":   inv_d["booking_id"],
+        "invoice_date": datetime.now().strftime("%Y-%m-%d"),
+        "customer": {
+            "name":    c.name,
+            "mobile":  c.mobile_number,
+            "address": c.address,
+            "license": c.driving_license_number,
+        },
+        "vehicle": {
+            "brand":     v.brand,
+            "model":     v.model,
+            "number":    v.vehicle_number,
+            "type":      v.type,
+            "fuel_type": getattr(v, "fuel_type", "N/A"),
+        },
+        "trip": {
+            "pickup_location":  b.pickup_location,
+            "dropoff_location": b.dropoff_location,
+            "booking_date":     b.booking_date,
+            "return_date":      b.return_date,
+            "rental_days":      b.rental_days(),
+        },
+        "charges": {
+            "rental_amount":    inv_d["rental_amount"],
+            "gst_amount":       inv_d["gst_amount"],
+            "damage_charge":    inv_d["damage_charge"],
+            "late_penalty":     inv_d["late_penalty"],
+            "security_deposit": inv_d["security_deposit"],
+            "total_amount":     inv_d["total_amount"],
+        },
+        "payment": {
+            "mode":   payment.payment_mode if payment else "N/A",
+            "status": payment.status       if payment else "Pending",
+            "date":   payment.payment_date if payment else "",
+        },
+    })
 
 
 @app.route("/api/invoices", methods=["POST"])

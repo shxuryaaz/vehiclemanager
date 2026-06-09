@@ -1,8 +1,9 @@
 import { useState } from 'react'
-import { FileText, Plus } from 'lucide-react'
+import { FileText, Plus, Download, Loader2 } from 'lucide-react'
 import { useApi } from '../hooks/useApi'
-import { getInvoices, getBookings, generateInvoice } from '../api'
+import { getInvoices, getBookings, generateInvoice, getFullInvoice } from '../api'
 import { Spinner, ErrorBox, Empty } from '../components/StateUI'
+import { generateInvoicePDF } from '../utils/generateInvoicePDF'
 
 function InvoiceDetail({ inv, onClose }) {
   return (
@@ -85,8 +86,19 @@ function GenModal({ bookings, onClose, onSuccess }) {
 export default function Invoices() {
   const { data: invoices = [], loading: iLoading, error: iError, refetch } = useApi(getInvoices)
   const { data: bookings = [], loading: bLoading } = useApi(getBookings)
-  const [selected, setSelected] = useState(null)
-  const [showGen, setShowGen]   = useState(false)
+  const [selected,    setSelected]    = useState(null)
+  const [showGen,     setShowGen]     = useState(false)
+  const [downloading, setDownloading] = useState(null)
+
+  const handleDownload = async (e, invId) => {
+    e.stopPropagation()
+    setDownloading(invId)
+    try {
+      const full = await getFullInvoice(invId)
+      generateInvoicePDF(full)
+    } catch (err) { alert('Could not generate PDF: ' + err.message) }
+    finally { setDownloading(null) }
+  }
 
   if (iLoading || bLoading) return <Spinner />
   if (iError) return <ErrorBox message={iError} onRetry={refetch} />
@@ -146,6 +158,15 @@ export default function Invoices() {
                     Late penalty: Rs.{inv.late_penalty?.toLocaleString()}
                   </p>
                 )}
+                <button
+                  onClick={e => handleDownload(e, inv.invoice_id)}
+                  disabled={downloading === inv.invoice_id}
+                  className="mt-3 w-full flex items-center justify-center gap-1.5 py-1.5 rounded-xl border border-border text-text-muted hover:border-accent-purple hover:text-accent-purple transition-all text-xs font-medium disabled:opacity-60"
+                >
+                  {downloading === inv.invoice_id
+                    ? <><Loader2 className="w-3 h-3 animate-spin"/> Generating...</>
+                    : <><Download className="w-3 h-3"/> Download PDF</>}
+                </button>
               </div>
             ))}
           </div>

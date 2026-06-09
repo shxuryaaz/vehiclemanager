@@ -51,8 +51,9 @@ export const processPayment   = (data)       => post("/payments", data)
 export const refundPayment    = (id, amount) => post(`/payments/${id}/refund`, { amount })
 
 // Invoices
-export const getInvoices      = ()     => get("/invoices")
-export const generateInvoice  = (data) => post("/invoices", data)
+export const getInvoices      = ()      => get("/invoices")
+export const generateInvoice  = (data)  => post("/invoices", data)
+export const getFullInvoice   = (id)    => get(`/invoices/${id}/full`)
 
 // Returns
 export const processReturn = (data) => post("/returns", data)
